@@ -40,6 +40,21 @@ class ProductResource extends Resource
                 Forms\Components\TextInput::make('quantity')
                     ->required()
                     ->numeric(),
+                Forms\Components\Select::make('categories.id')
+                    ->relationship('categories','category_name')
+                    ->multiple()    
+                    ->preload(),
+                Forms\Components\Select::make('tags')
+                    ->relationship('tags', 'tag_name')
+                    ->placeholder('Pilih Salah Satu Tags')
+                    ->preload(),
+                Forms\Components\Textarea::make('product_description_short')
+                    ->required()
+                    ->rows(5)
+                    ->maxLength(100),
+                Forms\Components\RichEditor::make('product_description_long')
+                    ->columnSpanfull()
+                    ->required(),
                 SpatieMediaLibraryFileUpload::make('product_image')
                     ->collection('products_image')
                     ->image()
@@ -66,6 +81,12 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('quantity')
                     ->numeric()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('categories.category_name')
+                    ->badge()
+                    ->color('success'),
+                Tables\Columns\TextColumn::make('tags.tag_name')
+                    ->badge()
+                    ->color('primary'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
